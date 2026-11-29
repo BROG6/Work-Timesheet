@@ -90,7 +90,8 @@ export default function BuildersTools() {
     volM3 = Math.PI * r * r * d;
   }
 
-  premixBaths = volM3 * 2.4;
+  const BARROW_CAPACITY_M3 = 0.065; // 65 litres per barrow
+  premixBaths = volM3 / BARROW_CAPACITY_M3;
   premixBags = Math.ceil(volM3 * 108);
 
   // ==========================================
@@ -341,7 +342,7 @@ export default function BuildersTools() {
                 <span className="text-lg font-extrabold text-slate-800">~{premixBags} bags</span>
               </div>
               <div className="bg-white p-2.5 rounded-lg border border-emerald-100">
-                <span className="block text-[10px] text-slate-500 font-bold uppercase">Wheelbarrow Loads</span>
+                <span className="block text-[10px] text-slate-500 font-bold uppercase">Wheelbarrow Loads (65L)</span>
                 <span className="text-lg font-extrabold text-slate-800">~{premixBaths.toFixed(1)} barrows</span>
               </div>
             </div>
